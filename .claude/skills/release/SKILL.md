@@ -16,7 +16,7 @@ Background on how specs are fetched and verified is in [ECOM_SPEC_CONTRACT.md](.
 - **Local `.env`.** Copy `.env.example` to `.env` (gitignored, never commit it). Set:
   - `ECOM_REPO_URL`: required.
   - `ECOM_BUNDLES_ROOT`: required.
-  - `ECOM_OAS_REF`: leave empty unless the SDK maintainers tell you to set it. When set, it overrides the ref the script would derive from the target version. A leftover value silently changes where a release's specs come from, so clear it as soon as you no longer need it.
+  - `ECOM_OAS_REF`: leave empty unless the SDK maintainers tell you to set it. When set, it overrides the ref the script would derive from the target version. A leftover value changes where a release's specs come from (the script only warns), so clear it as soon as you no longer need it.
 
   Ask the SDK maintainers' team for the values. They are not in this repo, and you should not write them into any file that is committed, a PR description, or a commit message.
 - **Target.** Know which ECOM version this release targets (for example `27.1`) and which SDK version it will be, if you already know it.
@@ -64,7 +64,7 @@ This SDK versions to track the Commerce APIs it wraps; recent releases have each
 - **Minor:** new endpoints, new APIs, new optional parameters, and breaking changes that come only from an API change.
 - **Major:** reserved for changes to how the SDK itself is structured or used.
 
-When an API change breaks callers but the release is still minor, say so prominently in the CHANGELOG and recommend pinning to an exact version. If you are unsure, ask the maintainers before bumping.
+When an API change breaks callers but the release is still minor, say so prominently in the CHANGELOG (mark each item `**BREAKING**`, as earlier releases did) and recommend pinning to an exact version. If you are unsure, ask the maintainers before bumping.
 
 Set `version` in `package.json` to the new version now (`npm --no-git-tag-version version <patch|minor|major>` does it without creating a tag). Generation writes it into the SDK's version metadata, so bumping after the build means you test a different version than the one that ships.
 
@@ -76,7 +76,7 @@ Check: the new version in `package.json` matches the version you will use for th
 npm run build
 ```
 
-This runs `clean`, `renderTemplates` and `compile`. `renderTemplates` regenerates `renderedTemplates/` from `apis/`, and `compile` builds it into `dist/`. The generator may print `Form parameters with additionalProperties are not supported` errors; they are expected and do not fail the build.
+This runs `clean`, `renderTemplates` and `compile`. `renderTemplates` regenerates `renderedTemplates/` from `apis/`, and `compile` builds it into `dist/`. The generator prints `Form parameters with additionalProperties are not supported` errors; that exact message is expected. Any other error is not: a zero exit code from `npm run build` is the pass signal.
 
 Open the generated code under `renderedTemplates/` for the APIs that changed. New endpoints and new parameters should be present where the diff said they would be.
 
@@ -100,10 +100,11 @@ Check: `npm test` passes. A failure in an area you did not touch still blocks th
 2. Run `npm run doc`. It inserts (or rebuilds) the `### API Versions` table directly under the heading from the folders in `apis/`, then regenerates the typedoc output in `docs/`.
 3. Add `_ECOM vXX.Y_` on its own line directly under the heading, above the table, with blank lines around it. Do this after `doc`: the script inserts the table right after the heading, so a line added earlier ends up below it.
 4. Add the rest of the release notes under the table: what changed, and any breaking changes from step 4.
+5. Run `npm run doc:resources`. `npm run doc` ends by copying `CHANGELOG.md` into `docs/`, which happened before you added the ECOM line and the notes, so copy it again.
 
 The release workflow reads this section for the GitHub release notes.
 
-Check: the top `## vX.Y.Z` section has the API Versions table and your notes, no `## Unreleased` heading is left above it, and `git status` shows regenerated files under `docs/`.
+Check: the top `## vX.Y.Z` section has the API Versions table and your notes, no `## Unreleased` heading is left above it, `git diff CHANGELOG.md` shows the table directly under the new heading (not under an older section), `git status` shows regenerated files under `docs/`, and `docs/CHANGELOG.md` is identical to `CHANGELOG.md` (`diff CHANGELOG.md docs/CHANGELOG.md` prints nothing).
 
 ## 8. Open the release PR
 
@@ -111,7 +112,7 @@ Check: the top `## vX.Y.Z` section has the API Versions table and your notes, no
 2. Commit the changes (`api-versions.txt`, `apis/`, `package.json`, `CHANGELOG.md`, `docs/`). All commits must be signed.
 3. Open a PR into the default branch titled `Release vX.Y.Z for ECOM vXX.Y`. In the description, include the ECOM ref and commit SHA from step 2, and a summary of any breaking changes.
 
-Before you push, check that these three agree on `X.Y.Z`: the branch name, `version` in `package.json`, and the top `## vX.Y.Z` heading in `CHANGELOG.md`. The release workflow fails the release if they differ.
+Before you push, check that these three agree on `X.Y.Z`: the branch name, `version` in `package.json`, and the top `## vX.Y.Z` heading in `CHANGELOG.md`. The release workflow checks this only after the PR merges, and pushing to a merged branch does not re-run it, so a mismatch cannot be fixed in place (see the [common failures](#common-failures) table). Check again just before you merge.
 
 After the PR merges, the workflows create the tag and the GitHub release from the CHANGELOG section, then publish to npm. Watch the workflow runs to confirm both finish.
 
@@ -125,8 +126,9 @@ After the PR merges, the workflows create the tag and the GitHub release from th
 | The run fails before touching `apis/`, saying the manifest or bundle is missing | The ref exists but does not carry bundles for an API | Ask the maintainers which ref carries the bundles. Do not work around it. |
 | Bundle SHA-256 mismatch | ECOM's bundles were not regenerated after a spec source change | Stop. The ECOM side has to regenerate and commit the bundles. |
 | The log warns that `ECOM_OAS_REF` is set | A leftover or deliberate override | Confirm it is deliberate. If not, clear it and re-run so the release comes from the intended ref. |
-| `npm run updateApis` fails at the diff step | `oasdiff` is missing or not on your PATH. `apis/` is already updated at this point; only the diff report is missing. | Install `oasdiff` and make sure it is on your PATH, then re-run. |
+| `npm run updateApis` fails at the diff step | `oasdiff` is missing or not on your PATH. `apis/` is already updated at this point; only the diff report is missing. | Install `oasdiff` and make sure it is on your PATH, then run `npm run diffApis` on its own. Do not re-run `updateApis`: it replaces the saved previous specs (`temp/oldApis`) with the already-updated ones, so the retry reports no differences and the comparison with the previous release is lost. |
 | `--ecom-version cannot be used while ECOM_OAS_REF is set` | `ECOM_OAS_REF` is set in `.env` | Clear it and use the flag, or keep it and set the header by hand as described in step 2. |
 | `npm run build` fails with a type error in generated code | A generator template does not handle a construct in the new spec | Stop and raise it with the maintainers. Do not hand-edit generated files. |
 | `npm run doc` puts the API Versions table under `## Unreleased`, or under the previous release | The first `##` section was not the new `## vX.Y.Z` section when `doc` ran | Remove the misplaced table, make `## vX.Y.Z` the first `##` section (rename `## Unreleased`), then re-run `npm run doc`. |
-| Release workflow fails with a version mismatch | Branch name, `package.json` and CHANGELOG heading disagree | Fix whichever differs and push to the same branch. |
+| Release workflow fails with a version mismatch after the PR merged | Branch name, `package.json` and CHANGELOG heading disagree. The check runs on the merged PR's `closed` event and uses the merge commit, so no tag or release was created | Pushing to the merged branch does not re-run the workflow, and re-running the failed jobs uses the same merge commit. Open a corrective release PR from a new `release/vX.Y.Z` branch with all three versions agreeing (the next patch version, since the merged version's content is already on the default branch), and ask the maintainers before doing so. |
+| Release PR merged but the npm publish failed | A transient or credential problem in the `Publish to NPM` workflow, after the tag and GitHub release were already created | Re-run the `Publish to NPM` workflow manually (`workflow_dispatch`) with the existing tag, for example `v6.8.0`. Do not cut a new version. This applies only when the tag exists; if it does not, see the version mismatch row. |
