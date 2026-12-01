@@ -109,7 +109,7 @@ Check: the top `## vX.Y.Z` section has the API Versions table and your notes, no
 ## 8. Open the release PR
 
 1. Create the branch `release/vX.Y.Z` from the up-to-date default branch. The release workflows only run for branches whose name starts with `release/v`, and they then require the exact version to match (below). If you ran the earlier steps on the default branch, `git switch -c release/vX.Y.Z` carries your uncommitted changes onto the new branch. Never commit them to the default branch.
-2. Commit the changes (`api-versions.txt`, `apis/`, `package.json`, `CHANGELOG.md`, `docs/`). All commits must be signed.
+2. Commit the changes (`api-versions.txt`, `apis/`, `package.json`, `package-lock.json`, `CHANGELOG.md`, `docs/`). All commits must be signed.
 3. Open a PR into the default branch titled `Release vX.Y.Z for ECOM vXX.Y`. In the description, include the ECOM ref and commit SHA from step 2, and a summary of any breaking changes.
 
 Before you push, check that these three agree on `X.Y.Z`: the branch name, `version` in `package.json`, and the top `## vX.Y.Z` heading in `CHANGELOG.md`. The release workflow checks this only after the PR merges, and pushing to a merged branch does not re-run it, so a mismatch cannot be fixed in place (see the [common failures](#common-failures) table). Check again just before you merge.
