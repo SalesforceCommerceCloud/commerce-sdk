@@ -1,0 +1,48 @@
+openapi: 3.0.3
+info:
+  title: Enum model property fixture
+  version: 1.0.0
+servers:
+  - url: https://{shortCode}.api.commercecloud.salesforce.com/fixture/enum-model-property/v1
+    variables:
+      shortCode:
+        default: shortCode
+paths:
+  /organizations/{organizationId}/changes:
+    get:
+      operationId: getChanges
+      parameters:
+        - name: organizationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Change'
+components:
+  schemas:
+    Change:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+      oneOf:
+        - required:
+            - productItemId
+        - required:
+            - shippingItemId
+      properties:
+        type:
+          type: string
+          enum:
+            - cancel
+            - return
+        productItemId:
+          type: string
+        shippingItemId:
+          type: string
