@@ -126,6 +126,16 @@
 					<p>Retrieve a registered customer profile. Requires a registered shopper SLAS token.</p>
 					<pre><code class="language-sh">curl <span class="hljs-string">&quot;https://{shortCode}.api.commercecloud.salesforce.com/customer/shopper-customers/v1/organizations/{organizationId}/customers/{customerId}?siteId=RefArch&quot;</span> \
 -H <span class="hljs-string">&quot;Authorization: Bearer {access_token}&quot;</span></code></pre>
+					<a href="#manage-a-customer39s-preferred-store" id="manage-a-customer39s-preferred-store" style="color: inherit; text-decoration: none;">
+						<h3>Manage a Customer&#39;s Preferred Store</h3>
+					</a>
+					<p>Use <code>PATCH /customers/{customerId}</code> with the string attribute <code>preferredStoreId</code> to set the customer&#39;s preferred store for the site specified by <code>siteId</code>. A nonempty ID must not exceed 256 characters. Store existence and site association are not validated; IDs are stored and returned unchanged. Omit <code>preferredStoreId</code> to leave the preference unchanged.</p>
+					<pre><code class="language-json">{
+<span class="hljs-attr">&quot;preferredStoreId&quot;</span>: <span class="hljs-string">&quot;store-001&quot;</span>
+}</code></pre>
+					<p>To clear the preference, send <code>{&quot;preferredStoreId&quot;: null}</code> or <code>{&quot;preferredStoreId&quot;: &quot;&quot;}</code>. Updates and clears affect only the requested site and preserve other sites&#39; preferences.</p>
+					<p><code>GET /customers/{customerId}</code> returns only the stored preferred store ID for the requested site. There is no Default fallback. When no preference is set for that site, <code>preferredStoreId</code> is omitted from the response.</p>
+					<p>The returned ID can be invalid if the store was deleted or updated after the customer selected it as their preferred store. Applications must handle a saved ID that no longer identifies an available store.</p>
 					<a href="#register-a-new-customer" id="register-a-new-customer" style="color: inherit; text-decoration: none;">
 						<h3>Register a New Customer</h3>
 					</a>
@@ -162,7 +172,8 @@
 						<h2>Related APIs</h2>
 					</a>
 					<ul>
-						<li><a href="https://developer.salesforce.com/docs/commerce/commerce-api/references/customers?meta=Summary">Customers (Admin)</a> — Manage customer records, addresses, and credentials.* <br /></li>
+						<li><a href="https://developer.salesforce.com/docs/commerce/commerce-api/references/customers?meta=Summary">Customers (Admin)</a> — Manage customer records, addresses, and credentials.<br />
+						</li>
 					</ul>
 					<p>For instructions on how to retrieve access token for admin APIs: <a><a href="https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization-for-admin-apis.html">https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization-for-admin-apis.html</a></a> <br /> <br />
 					Example with admin auth</p>
@@ -273,7 +284,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 							<aside class="tsd-sources">
 								<p>Overrides BaseClient.__constructor</p>
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:299</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:316</li>
 								</ul>
 							</aside>
 							<h4 class="tsd-parameters-title">Parameters</h4>
@@ -314,7 +325,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:328</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:345</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -340,7 +351,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:360</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:377</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -389,7 +400,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:493</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:510</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -414,7 +425,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:523</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:540</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -460,7 +471,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:645</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:662</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -485,7 +496,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:675</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:692</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -531,7 +542,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:797</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:814</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -556,7 +567,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:827</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:844</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -602,7 +613,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:961</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:978</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -638,7 +649,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1004</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1021</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -697,7 +708,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1148</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1165</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -722,7 +733,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1178</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1195</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -768,7 +779,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1307</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1324</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -794,7 +805,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1339</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1356</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -843,7 +854,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1478</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1495</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -869,7 +880,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1508</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1525</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -918,7 +929,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1637</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1654</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -943,7 +954,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1669</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1686</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -989,7 +1000,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1817</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1834</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1014,7 +1025,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1857</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:1874</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1060,7 +1071,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2003</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2020</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1085,7 +1096,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2039</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2056</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1131,7 +1142,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2183</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2200</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1156,7 +1167,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2217</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2234</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1202,7 +1213,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2359</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2376</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1227,7 +1238,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2409</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2426</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1273,7 +1284,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2601</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2618</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1298,7 +1309,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2637</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2654</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1344,7 +1355,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2782</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2799</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1369,7 +1380,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2818</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2835</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1415,7 +1426,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2964</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:2981</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1440,7 +1451,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3002</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3019</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1486,7 +1497,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3157</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3174</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1511,7 +1522,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3191</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3208</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1557,7 +1568,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3325</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3342</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1582,7 +1593,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3361</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3378</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1628,7 +1639,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3506</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3523</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1653,7 +1664,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3542</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3559</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1699,7 +1710,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3686</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3703</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1724,7 +1735,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3720</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3737</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1770,7 +1781,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3854</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3871</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1796,7 +1807,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3890</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:3907</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1845,7 +1856,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4033</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4050</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1870,7 +1881,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4071</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4088</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1916,7 +1927,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4212</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4229</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1942,7 +1953,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4240</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4257</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1991,7 +2002,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4350</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4367</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2017,7 +2028,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4378</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4395</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2066,7 +2077,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4488</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4505</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2091,7 +2102,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4516</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4533</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2137,7 +2148,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4627</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4644</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2162,7 +2173,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4657</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4674</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2208,7 +2219,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4784</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4801</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2234,7 +2245,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4812</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4829</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2283,7 +2294,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4924</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4941</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2309,7 +2320,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4956</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:4973</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2358,7 +2369,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5089</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5106</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2383,7 +2394,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5119</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5136</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2429,7 +2440,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5242</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5259</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2454,7 +2465,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5274</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5291</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2500,7 +2511,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5407</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5424</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2525,7 +2536,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5437</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5454</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2571,7 +2582,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5560</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5577</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2596,7 +2607,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5592</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5609</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2642,7 +2653,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5726</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5743</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2667,7 +2678,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5758</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5775</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2713,7 +2724,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5902</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5919</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2747,7 +2758,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5945</li>
+									<li>Defined in renderedTemplates/shopperCustomers/apis/DefaultApi.ts:5962</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
