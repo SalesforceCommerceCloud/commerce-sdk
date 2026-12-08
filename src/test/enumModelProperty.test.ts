@@ -20,6 +20,10 @@ describe("generated code for a model with an inline-enum property and a schema-l
   const readGenerated = (relativePath: string): string =>
     fs.readFileSync(path.join(outputDir, relativePath), "utf8");
 
+  // A duplicate `export type` fails the TypeScript build, so exactly one is required.
+  const countDeclarations = (source: string): number =>
+    (source.match(/export type ChangeTypeEnum =/g) || []).length;
+
   before(function generate() {
     this.timeout(120000);
     outputDir = fs.mkdtempSync(path.join(os.tmpdir(), "enum-model-property-"));
@@ -39,12 +43,10 @@ describe("generated code for a model with an inline-enum property and a schema-l
     const model = readGenerated("models/Change.ts");
 
     expect(model).to.include("type: ChangeTypeEnum;");
-    expect(model).to.include("export type ChangeTypeEnum =");
+    expect(countDeclarations(model)).to.equal(1);
   });
 
   it("re-exports the enum type from the public types namespace", () => {
-    expect(readGenerated("index.ts")).to.include(
-      "export type ChangeTypeEnum ="
-    );
+    expect(countDeclarations(readGenerated("index.ts"))).to.equal(1);
   });
 });
