@@ -67,6 +67,7 @@ This release moves to the API specifications shipped with ECOM 27.1. It follows 
 ### Bug Fixes
 
 - Fix the generated model type for a schema that has an inline enum property and also a schema-level `oneOf` of `required` constraints (for example Shopper Orders `OmsChange`). It referenced an enum type that was never declared, which failed the TypeScript build. The enum type is now declared and exported.
+- Generated method signatures now mark `body` as optional when the specification's request body is optional, so a call such as `emitOmsStatusEvent({ parameters: { orderNo } })` type-checks. The signature was previously always required, although the runtime client accepted a missing body.
 
 ### Tooling
 
