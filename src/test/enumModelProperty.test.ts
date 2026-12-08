@@ -22,7 +22,7 @@ describe("generated code for a model with an inline-enum property and a schema-l
 
   // A duplicate `export type` fails the TypeScript build, so exactly one is required.
   const countDeclarations = (source: string): number =>
-    (source.match(/export type ChangeTypeEnum =/g) || []).length;
+    source.split("export type ChangeTypeEnum =").length - 1;
 
   before(function generate() {
     this.timeout(120000);
