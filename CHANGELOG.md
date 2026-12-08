@@ -47,11 +47,14 @@ This release moves to the API specifications shipped with ECOM 27.1. It follows 
 
 - **BREAKING**: The Zones (`CDNZones`) WAF v1 methods are removed because the Zones 1.6.0 specification no longer defines them: `getWafGroups`, `updateWafGroup`, `getWafRules`, `getWafRule`, `updateWafRule`, `getOwaspWafPackage`, `patchOwaspWafPackage` and `migrateZoneToWafV2`. The types that only they used are removed too: `WafGroup`, `WafRule`, `WAFRulePackage`, the `WafPackagePatchRequest` type, their envelope types and their enum types. WAF v2 is the replacement: use `getWafManagedRulesets`, `getWafManagedRulesInRuleset`, `updateWafManagedRuleInRuleset` and `updateWafManagedRuleset`, whose parameters and request bodies are unchanged.
 - **BREAKING**: The Orders method `createOmsStatusEvent` is renamed `emitOmsStatusEvent`. It calls the same endpoint (`POST /organizations/{organizationId}/orders/{orderNo}/oms-status-events`) with the same parameters. The request body is now optional, and `OmsStatusEventRequest` is a union of `OmsSignalRequest` (an empty object), `OmsFulfillmentEventRequest` and `OmsAdjustmentEventRequest` instead of one object with `fulfillmentEvent` and `adjustment` properties.
+- **BREAKING**: Two Shopper Login request bodies gain required fields. `getPasswordLessAccessToken` now requires `channel_id` and `login_id` in addition to `grant_type`, `hint` and `pwdless_login_token`, and `resetPassword` now requires `user_id` in addition to `channel_id`, `client_id` and `pwd_action_token`. Calls that omit them no longer type-check.
+- **BREAKING**: The Zones `securityLevel` setting accepts only `essentially_off` and `under_attack`. The values `off`, `low`, `medium` and `high` are removed from `SecuritySettingSecurityLevelEnum`, so code that passes or switches on them no longer type-checks.
 - **BREAKING**: The optional `sfdc_dw_dnt` header parameter is removed from the Shopper Products, Shopper Orders and Shopper Baskets v2 specifications, so the 45 exported `*SfdcDwDntEnum` types are removed. Code that imports one of these types must stop importing it. The SDK has no `dnt` client option, so request behavior is otherwise unchanged.
 
 ### Features
 
 - Update all APIs to the versions shipped with ECOM 27.1 (see the table above).
+- The specifications also add optional parameters, optional fields and documented response codes that are not listed here. See the generated reference in `docs/` for the full surface.
 - New methods:
   - Customers: `createCustomerGroup`, `getCustomerGroup`, `updateCustomerGroup`, `deleteCustomerGroup`, `getCustomerGroupMembers` and `searchCustomerGroupMembers`.
   - Gift Certificates: `emailGiftCertificate`.
