@@ -81,12 +81,23 @@
 						<h1>API Overview</h1>
 					</a>
 					<p>The Products API enables you to build merchandising apps that merchandisers use to add products to catalogs, configure products for your storefront, and manage products in their ecommerce channels.</p>
-					<p>For more information, see <a href="https://documentation.b2c.commercecloud.salesforce.com/DOC1/topic/com.demandware.dochelp/content/b2c_commerce/topics/products/b2c_products.html">Products</a> in the Salesforce B2C Commerce Infocenter.</p>
+					<p>For more information, see <a href="https://help.salesforce.com/s/articleView?id=cc.b2c_products.htm&amp;type=5">Products</a> in the B2C Commerce documentation.</p>
 					<a href="#authentication-amp-authorization" id="authentication-amp-authorization" style="color: inherit; text-decoration: none;">
 						<h2>Authentication &amp; Authorization</h2>
 					</a>
 					<p>The client managing product information must have access to the Products resource. This API requires a bearer token in the header of the request. The client accessing the API must first authenticate against Account Manager to get the bearer token.</p>
-					<p>You must include the relevant scope(s) in the client ID used to generate the SLAS token. For a full list of required permissions, see the <a href="https://developer.salesforce.com/docs/commerce/commerce-api/guide/auth-z-scope-catalog.html">Authorization Scopes Catalog.</a></p>
+					<p>You must include the relevant scope(s) in the client ID used to generate the OAuth token. For a full list of required permissions, see the <a href="https://developer.salesforce.com/docs/commerce/commerce-api/guide/auth-z-scope-catalog.html">Authorization Scopes Catalog.</a></p>
+					<a href="#response-details" id="response-details" style="color: inherit; text-decoration: none;">
+						<h2>Response Details</h2>
+					</a>
+					<a href="#timeouts" id="timeouts" style="color: inherit; text-decoration: none;">
+						<h3>Timeouts</h3>
+					</a>
+					<p>Admin API requests must respond within 60 seconds. If a response exceeds this threshold, an HTTP 504 status code is returned. For details, see <a href="https://developer.salesforce.com/docs/commerce/commerce-api/guide/timeouts-limits.html">Timeouts and Limits.</a></p>
+					<a href="#error-handling" id="error-handling" style="color: inherit; text-decoration: none;">
+						<h3>Error Handling</h3>
+					</a>
+					<p>Error responses follow the <a href="https://datatracker.ietf.org/doc/html/rfc7807">RFC 7807</a> problem detail format. To trace errors, include a <code>correlation-id</code> header in your request — the response returns it as <code>x-correlation-id</code>. For details, see <a href="https://developer.salesforce.com/docs/commerce/commerce-api/guide/error-response-codes.html">HTTP Status Codes and Errors.</a></p>
 					<a href="#use-cases" id="use-cases" style="color: inherit; text-decoration: none;">
 						<h2>Use Cases</h2>
 					</a>
@@ -95,26 +106,33 @@
 					</a>
 					<p>Use the Products API to add new products to a catalog. You can add or update product details like attributes, variations, variation attributes, and images. You can also use the API to change a product’s catalog assignment.</p>
 					<p>If you are adding products from an external product information management (PIM) system, use the Mulesoft Accelerator component created for Commerce Cloud.</p>
-					<p>For more detail, see <a href="https://documentation.b2c.commercecloud.salesforce.com/DOC1/topic/com.demandware.dochelp/content/b2c_commerce/topics/products/b2c_variation_groups.html">Variation Groups</a> in the Salesforce B2C Commerce Infocenter.</p>
+					<p>For more detail, see <a href="https://help.salesforce.com/s/articleView?id=cc.b2c_product_types.htm&amp;type=5">Variation Groups</a> in the B2C Commerce documentation.</p>
 					<p><img src="https://resources.docs.salesforce.com/rel1/doc/en-us/static/misc/b2c-commerce-products-screenshot-1.png" alt="b2c-commerce-products-screenshot-1.png"></p>
 					<a href="#create-amp-validate-variation-groups" id="create-amp-validate-variation-groups" style="color: inherit; text-decoration: none;">
 						<h3>Create &amp; Validate Variation Groups</h3>
 					</a>
 					<p>Use the API to enable a shopper to switch between different variants on a product page. You can group variation products into variation groups or group master products by one or more attributes. The variants within a variation group are linked. Linked variants allow a shopper to switch between different variants.</p>
-					<p>For more detail, see <a href="https://documentation.b2c.commercecloud.salesforce.com/DOC1/topic/com.demandware.dochelp/content/b2c_commerce/topics/products/b2c_variation_groups.html">Variation Groups</a> in the Salesforce B2C Commerce Infocenter.</p>
+					<p>For more detail, see <a href="https://help.salesforce.com/s/articleView?id=cc.b2c_product_types.htm&amp;type=5">Variation Groups</a> in the B2C Commerce documentation.</p>
 					<p><img src="https://resources.docs.salesforce.com/rel1/doc/en-us/static/misc/b2c-commerce-products-screenshot-2.png" alt="b2c-commerce-products-screenshot-2.png"></p>
 					<a href="#search-for-variants" id="search-for-variants" style="color: inherit; text-decoration: none;">
 						<h3>Search for Variants</h3>
 					</a>
 					<p>Use the Product API to enable merchants to use a set of filtering and sorting criteria to search for variants assigned to a master product, or variation group.</p>
-					<p>For more detail, see <a href="https://documentation.b2c.commercecloud.salesforce.com/DOC1/topic/com.demandware.dochelp/content/b2c_commerce/topics/products/b2c_product_variations.html">Product Variations</a> in the Salesforce B2C Commerce Infocenter.</p>
+					<p>For more detail, see <a href="https://help.salesforce.com/s/articleView?id=cc.b2c_product_variations.htm&amp;type=5">Product Variations</a> in the B2C Commerce documentation.</p>
 					<p><img src="https://resources.docs.salesforce.com/rel1/doc/en-us/static/misc/b2c-commerce-products-screenshot-3.png" alt="b2c-commerce-products-screenshot-3.png"></p>
 					<a href="#manage-product-options" id="manage-product-options" style="color: inherit; text-decoration: none;">
 						<h3>Manage Product Options</h3>
 					</a>
 					<p>Use the API to view and manage product options for a given product so that optional accessories, upgrades, or services can be sold with the product. For example, a product warranty or monogramming.</p>
-					<p>For more detail, see <a href="https://documentation.b2c.commercecloud.salesforce.com/DOC1/topic/com.demandware.dochelp/content/b2c_commerce/topics/products/b2c_product_options.html">Product Options</a> in the Salesforce B2C Commerce Infocenter.</p>
-					<p><img src="https://resources.docs.salesforce.com/rel1/doc/en-us/static/misc/b2c-commerce-products-screenshot-4.png" alt="b2c-commerce-products-screenshot-4.png">* <br /></p>
+					<p>For more detail, see <a href="https://help.salesforce.com/s/articleView?id=cc.b2c_product_options.htm&amp;type=5">Product Options</a> in the B2C Commerce documentation.</p>
+					<p><img src="https://resources.docs.salesforce.com/rel1/doc/en-us/static/misc/b2c-commerce-products-screenshot-4.png" alt="b2c-commerce-products-screenshot-4.png"></p>
+					<a href="#related-apis" id="related-apis" style="color: inherit; text-decoration: none;">
+						<h2>Related APIs</h2>
+					</a>
+					<ul>
+						<li><a href="https://developer.salesforce.com/docs/commerce/commerce-api/references/shopper-products?meta=Summary">Shopper Products</a> — Shopper-facing product details, images, pricing, and availability.<br />
+						</li>
+					</ul>
 					<p>For instructions on how to retrieve access token for admin APIs: <a><a href="https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization-for-admin-apis.html">https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization-for-admin-apis.html</a></a> <br /> <br />
 					Example with admin auth</p>
 					<pre><code class="language-typescript"><span class="hljs-keyword">import</span> { Products, ClientConfig } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;commerce-sdk&quot;</span>;
@@ -226,7 +244,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 							<aside class="tsd-sources">
 								<p>Overrides BaseClient.__constructor</p>
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:165</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:180</li>
 								</ul>
 							</aside>
 							<h4 class="tsd-parameters-title">Parameters</h4>
@@ -267,7 +285,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:194</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:209</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -294,7 +312,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:225</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:240</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -344,7 +362,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:349</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:364</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -371,7 +389,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:380</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:395</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -421,7 +439,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:502</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:517</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -447,7 +465,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:530</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:545</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -496,7 +514,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:641</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:656</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -522,7 +540,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:671</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:686</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -571,7 +589,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:794</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:809</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -597,7 +615,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:826</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:841</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -646,7 +664,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:959</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:974</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -672,7 +690,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:989</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1004</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -721,7 +739,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1112</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1127</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -747,7 +765,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1144</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1159</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -796,7 +814,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1275</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1290</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -822,7 +840,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1301</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1316</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -871,7 +889,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1406</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1421</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -897,7 +915,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1434</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1449</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -946,7 +964,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1551</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1566</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -972,7 +990,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1581</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1596</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1021,7 +1039,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1708</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1723</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1047,7 +1065,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1736</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1751</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1096,7 +1114,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1853</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1868</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1122,7 +1140,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1883</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:1898</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1171,7 +1189,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2010</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2025</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1197,7 +1215,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2037</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2052</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1246,7 +1264,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2140</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2155</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1272,7 +1290,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2168</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2183</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1321,7 +1339,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2282</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2297</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1347,7 +1365,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2312</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2327</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1396,7 +1414,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2437</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2452</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1422,7 +1440,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2467</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2482</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1471,7 +1489,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2596</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2611</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1497,7 +1515,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2628</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2643</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1546,7 +1564,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2757</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2772</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1572,7 +1590,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2785</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2800</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1621,7 +1639,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2903</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2918</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1647,7 +1665,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2935</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:2950</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1696,7 +1714,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3071</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3086</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1722,7 +1740,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3101</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3116</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1771,7 +1789,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3223</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3238</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1797,7 +1815,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3253</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3268</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1846,7 +1864,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3378</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3393</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1872,7 +1890,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3408</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3423</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1921,7 +1939,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3534</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3549</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1947,7 +1965,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3566</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3581</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -1996,7 +2014,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3697</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3712</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2022,7 +2040,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3729</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3744</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2071,7 +2089,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3905</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3920</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2203,7 +2221,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3981</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:3996</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2358,7 +2376,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4220</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4235</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2524,7 +2542,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4323</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4338</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2713,7 +2731,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4507</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4522</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2740,7 +2758,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4537</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4552</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2790,7 +2808,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4647</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4662</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2817,7 +2835,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4676</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4691</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2867,7 +2885,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4794</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4809</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2894,7 +2912,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4823</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4838</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2944,7 +2962,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4946</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4961</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -2976,7 +2994,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4980</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:4995</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3031,7 +3049,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5097</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5112</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3057,7 +3075,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5127</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5142</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3106,7 +3124,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5250</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5265</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3132,7 +3150,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5282</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5297</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3181,7 +3199,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5417</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5432</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3209,7 +3227,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5449</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5464</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3260,7 +3278,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5574</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5589</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3286,7 +3304,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5606</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5621</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3335,7 +3353,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5739</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5754</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3361,7 +3379,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5769</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5784</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3410,7 +3428,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5891</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5906</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">
@@ -3436,7 +3454,7 @@ clientConfig.headers[<span class="hljs-string">&#x27;authorization&#x27;</span>]
 						<li class="tsd-description">
 							<aside class="tsd-sources">
 								<ul>
-									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5921</li>
+									<li>Defined in renderedTemplates/products/apis/DefaultApi.ts:5936</li>
 								</ul>
 							</aside>
 							<div class="tsd-comment tsd-typography">

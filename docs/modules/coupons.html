@@ -687,14 +687,17 @@
 				<section class="tsd-panel tsd-member tsd-kind-type-alias tsd-parent-kind-module">
 					<a name="coupon-2" class="tsd-anchor"></a>
 					<h3>Coupon</h3>
-					<div class="tsd-signature tsd-kind-icon">Coupon<span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{ </span>couponId<span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">; </span>creationDate<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">; </span>description<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">; </span>enabled<span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">; </span>exportedCodeCount<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">; </span>lastModified<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">; </span>redemptionCount<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">; </span>redemptionLimits<span class="tsd-signature-symbol">?: </span><a href="coupons.html#redemptionlimits" class="tsd-signature-type">RedemptionLimits</a><span class="tsd-signature-symbol">; </span>singleCode<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">; </span>systemCodesConfig<span class="tsd-signature-symbol">?: </span><a href="coupons.html#couponsystemcodeconfig" class="tsd-signature-type">CouponSystemCodeConfig</a><span class="tsd-signature-symbol">; </span>totalCodesCount<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">; </span>type<span class="tsd-signature-symbol">: </span><a href="coupons.html#coupontypeenum" class="tsd-signature-type">CouponTypeEnum</a><span class="tsd-signature-symbol"> }</span><span class="tsd-signature-symbol"> &amp; </span><span class="tsd-signature-symbol">{}</span></div>
+					<div class="tsd-signature tsd-kind-icon">Coupon<span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{ </span>caseInsensitive<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">; </span>couponId<span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">; </span>creationDate<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">; </span>description<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">; </span>enabled<span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">; </span>exportedCodeCount<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">; </span>lastModified<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">; </span>multipleCodesPerBasket<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">; </span>redemptionCount<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">; </span>redemptionLimits<span class="tsd-signature-symbol">?: </span><a href="coupons.html#redemptionlimits" class="tsd-signature-type">RedemptionLimits</a><span class="tsd-signature-symbol">; </span>singleCode<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">; </span>systemCodesConfig<span class="tsd-signature-symbol">?: </span><a href="coupons.html#couponsystemcodeconfig" class="tsd-signature-type">CouponSystemCodeConfig</a><span class="tsd-signature-symbol">; </span>totalCodesCount<span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">; </span>type<span class="tsd-signature-symbol">: </span><a href="coupons.html#coupontypeenum" class="tsd-signature-type">CouponTypeEnum</a><span class="tsd-signature-symbol"> }</span><span class="tsd-signature-symbol"> &amp; </span><span class="tsd-signature-symbol">{}</span></div>
 					<aside class="tsd-sources">
 						<ul>
-							<li>Defined in renderedTemplates/coupons/models/Coupon.ts:37</li>
+							<li>Defined in renderedTemplates/coupons/models/Coupon.ts:41</li>
 						</ul>
 					</aside>
 					<div class="tsd-comment tsd-typography">
 						<dl class="tsd-comment-tags">
+							<dt>property</dt>
+							<dd><p>caseInsensitive: A flag indicating whether coupon codes are matched case-insensitively when they&#39;re redeemed. If not provided when the coupon is created, codes are case-sensitive.  After codes are added to the coupon, this value can&#39;t be changed by an update (<code>PATCH</code>); attempting to change it returns a 403 error. Replacing the coupon (<code>PUT</code>) deletes its codes, so the value can be set again.</p>
+							</dd>
 							<dt>property</dt>
 							<dd><p>couponId: The ID of the coupon.</p>
 								<ul>
@@ -719,6 +722,9 @@
 							</dd>
 							<dt>property</dt>
 							<dd><p>lastModified: Returns the value of attribute &#39;lastModified&#39;.</p>
+							</dd>
+							<dt>property</dt>
+							<dd><p>multipleCodesPerBasket: A flag indicating whether more than one code of this coupon can be applied to the same basket. If not provided when the coupon is created, only one code per basket is allowed.  Doesn&#39;t apply to coupons of type <code>single_code</code>. For those coupons, the value is ignored and always returned as <code>false</code>.</p>
 							</dd>
 							<dt>property</dt>
 							<dd><p>redemptionCount: The number of times the coupon has been redeemed (read only). The count is updated once per hour.</p>
@@ -786,7 +792,7 @@
 							<dd><p>customerEmail: The customer email to use on the redemption.</p>
 							</dd>
 							<dt>property</dt>
-							<dd><p>orderNo: The order number to use on the redemption. In case the coupon  was redeemed externally and no order number is associated, use  a reference id or custom string to identify the source of the  redemption.</p>
+							<dd><p>orderNo: The order number to use on the redemption. In case the coupon was redeemed externally and no order number is associated, use a reference id or custom string to identify the source of the redemption.</p>
 							</dd>
 						</dl>
 					</div>
@@ -956,7 +962,7 @@
 					<div class="tsd-signature tsd-kind-icon">Coupon<wbr>Type<wbr>Enum<span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">"single_code"</span><span class="tsd-signature-symbol"> | </span><span class="tsd-signature-type">"multiple_codes"</span><span class="tsd-signature-symbol"> | </span><span class="tsd-signature-type">"system_codes"</span></div>
 					<aside class="tsd-sources">
 						<ul>
-							<li>Defined in renderedTemplates/coupons/models/Coupon.ts:52</li>
+							<li>Defined in renderedTemplates/coupons/models/Coupon.ts:58</li>
 						</ul>
 					</aside>
 				</section>
@@ -972,7 +978,7 @@
 					<div class="tsd-comment tsd-typography">
 						<dl class="tsd-comment-tags">
 							<dt>property</dt>
-							<dd><p>title: A short, human-readable summary of the problem type.  It will not change from occurrence to occurrence of the  problem, except for purposes of localization</p>
+							<dd><p>title: A short, human-readable summary of the problem type.  It will not change from occurrence to occurrence of the problem, except for purposes of localization</p>
 								<ul>
 									<li><strong>Max Length:</strong> 256</li>
 								</ul>
@@ -1306,7 +1312,7 @@
 							<dd><p>limit: The limit on the number of times a coupon can be redeemed for a specified redemption time period.</p>
 							</dd>
 							<dt>property</dt>
-							<dd><p>redemptionTimeFrame: The redemption time period.</p>
+							<dd><p>redemptionTimeFrame: The redemption time period, in days.</p>
 							</dd>
 						</dl>
 					</div>

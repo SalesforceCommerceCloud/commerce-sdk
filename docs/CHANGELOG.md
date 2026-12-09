@@ -1,5 +1,81 @@
 # CHANGELOG
 
+## v6.8.0
+
+_ECOM v27.1_
+
+### API Versions
+
+| API Name | API Version |
+|----------|-------------|
+| assignments | 1.0.39 |
+| slas-admin | 1.23.0 |
+| shopper-login | 1.50.2 |
+| campaigns | 1.2.0 |
+| catalogs | 1.1.0 |
+| cors-preferences | 1.1.1 |
+| coupons | 1.1.0 |
+| customers | 1.2.0 |
+| gift-certificates | 1.1.0 |
+| orders | 1.7.2 |
+| preferences | 1.2.3 |
+| products | 1.4.0 |
+| promotions | 1.3.0 |
+| shopper-availability | 1.4.3 |
+| shopper-baskets | 1.12.3 |
+| shopper-baskets | 2.14.0 |
+| shopper-configurations | 1.4.3 |
+| shopper-consents | 1.2.3 |
+| shopper-context | 1.1.5 |
+| shopper-customers | 1.14.0 |
+| shopper-delivery-estimates | 1.2.3 |
+| shopper-experience | 1.8.1 |
+| shopper-gift-certificates | 1.3.3 |
+| shopper-orders | 1.25.0 |
+| shopper-products | 1.16.0 |
+| shopper-promotions | 1.4.3 |
+| shopper-search | 1.15.3 |
+| shopper-seo | 1.5.1 |
+| shopper-stores | 1.4.3 |
+| source-code-groups | 1.0.42 |
+| cdn-api-process-apis | 1.6.0 |
+
+
+### Breaking Changes
+
+This release moves to the API specifications shipped with ECOM 27.1. It follows the repository convention that changes driven by the API specification ship as a minor version, but it removes and renames SDK methods. Pin `commerce-sdk` to an exact version if you cannot take these changes yet.
+
+- **BREAKING**: The Zones (`CDNZones`) WAF v1 methods are removed because the Zones 1.6.0 specification no longer defines them: `getWafGroups`, `updateWafGroup`, `getWafRules`, `getWafRule`, `updateWafRule`, `getOwaspWafPackage`, `patchOwaspWafPackage` and `migrateZoneToWafV2`. The types that only they used are removed too: `WafGroup`, `WafRule`, `WAFRulePackage`, the `WafPackagePatchRequest` type, their envelope types and their enum types. WAF v2 is the replacement: use `getWafManagedRulesets`, `getWafManagedRulesInRuleset`, `updateWafManagedRuleInRuleset` and `updateWafManagedRuleset`, whose parameters and request bodies are unchanged. Salesforce announced the WAF v1 sunset in [Migrate Your Zones to eCDN with WAFv2](https://help.salesforce.com/s/articleView?id=commerce.b2c_rn_ecdn_upgraded_with_wafv2.htm&type=5), which required all zones to move to WAF v2 by June 15, 2025. The WAF v2 ruleset operations are described in [Configure Managed Rulesets](https://developer.salesforce.com/docs/commerce/commerce-api/guide/cdn-zones-wafv2.html).
+- **BREAKING**: The Orders method `createOmsStatusEvent` is renamed `emitOmsStatusEvent`. It calls the same endpoint (`POST /organizations/{organizationId}/orders/{orderNo}/oms-status-events`) with the same parameters. The request body is now optional, and `OmsStatusEventRequest` is a union of `OmsSignalRequest` (an empty object), `OmsFulfillmentEventRequest` and `OmsAdjustmentEventRequest` instead of one object with `fulfillmentEvent` and `adjustment` properties.
+- **BREAKING**: Two Shopper Login request bodies gain required fields. `getPasswordLessAccessToken` now requires `channel_id` and `login_id` in addition to `grant_type`, `hint` and `pwdless_login_token`, and `resetPassword` now requires `user_id` in addition to `channel_id`, `client_id` and `pwd_action_token`. Calls that omit them no longer type-check.
+- **BREAKING**: The Zones `securityLevel` setting accepts only `essentially_off` and `under_attack`. The values `off`, `low`, `medium` and `high` are removed from `SecuritySettingSecurityLevelEnum`, so code that passes or switches on them no longer type-checks.
+- **BREAKING**: The optional `sfdc_dw_dnt` header parameter is removed from the Shopper Products, Shopper Orders and Shopper Baskets v2 specifications, so the 45 exported `*SfdcDwDntEnum` types are removed. Code that imports one of these types must stop importing it. The SDK has no `dnt` client option, so request behavior is otherwise unchanged.
+
+### Features
+
+- Update all APIs to the versions shipped with ECOM 27.1 (see the table above).
+- The specifications also add optional parameters, optional fields and documented response codes that are not listed here. See the generated reference in `docs/` for the full surface.
+- New methods:
+  - Customers: `createCustomerGroup`, `getCustomerGroup`, `updateCustomerGroup`, `deleteCustomerGroup`, `getCustomerGroupMembers` and `searchCustomerGroupMembers`.
+  - Gift Certificates: `emailGiftCertificate`.
+  - Shopper Experience: `getSlot` and `applyPreviewContext`.
+  - Shopper Orders: `attemptOrderTransition`.
+  - Shopper SEO: `getPageMetaTags`.
+  - SLAS Admin: `revokeChannelTokens`.
+  - Zones: `rotateTurnstileWidgetSecret`, `createLeakedCredentialDetector`, `getLeakedCredentialDetectors`, `deleteLeakedCredentialDetector` and `getLogpushAvailableFields`.
+
+### Bug Fixes
+
+- Fix the generated model type for a schema that has an inline enum property and also a schema-level `oneOf` of `required` constraints (for example Shopper Orders `OmsChange`). It referenced an enum type that was never declared, which failed the TypeScript build. The enum type is now declared and exported.
+- Generated method signatures now mark `body` as optional whenever the specification does not set `requestBody.required: true`, so a call such as `emitOmsStatusEvent({ parameters: { orderNo } })` type-checks. This applies to every such operation across the APIs (for example `createOrder` and `promotionsSearch`), not only `emitOmsStatusEvent`. The signature was previously always required, although the runtime client accepted a missing body. A call that omits a body the server needs now compiles and fails at runtime instead of at build time.
+
+### Tooling
+
+- `npm run updateApis` now fetches SCAPI specs from ECOM instead of Anypoint Exchange. It also accepts `--api <key> --ref <ref>` to update only the named APIs from any ECOM ref. See `ECOM_SPEC_CONTRACT.md`.
+- The `apis/` folders no longer contain an `exchange.json`. API names are derived from the spec file name, so the generated SDK is unchanged.
+- Removed the Anypoint CLI tooling (`anypoint-cli-v4`, `anypoint-cli-exchange-plugin`, `adm-zip`) and the `ANYPOINT_*` environment variables.
+- CI now tests Node 24 and 26, and the publish workflow and `.nvmrc` use Node 24. The minimum `@commerce-apps/core` is raised to `^2.0.1`, which requires `jsonwebtoken ^9.0.3` (`jws` 4.0.1, `jwa` 2.0.1), so the SDK loads on Node 26, where the old `jwa` crashed on the removed `SlowBuffer`.
+
 ## v6.7.0
 
 _ECOM v26.10_
