@@ -69,7 +69,7 @@ test('publish.yml checks the npm version immediately before publishing', () => {
   );
   assert.match(
     stepBeforePublish,
-    /11\.5\.1/,
-    'trusted publishing needs npm 11.5.1 or newer',
+    /printf '%s\\n' 11\.5\.1 "\$NPM_VERSION" \| sort -C -V/,
+    'the check must fail the step when npm is older than 11.5.1, the first version with trusted publishing',
   );
 });
