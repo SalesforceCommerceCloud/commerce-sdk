@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,7 +33,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.x'
-          registry-url: 'https://registry.npmjs.org'
       - name: Resolve version and cross-check sources
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -72,6 +72,12 @@ jobs:
       - run: npm install snyk --legacy-peer-deps
       - run: npm run snyk:auth ${{ secrets.SNYK_TOKEN }}
       - run: npm ci --legacy-peer-deps
+      - name: Verify npm supports trusted publishing
+        # Trusted publishing needs npm >= 11.5.1; an older npm would otherwise
+        # fail mid-publish with an opaque auth error.
+        run: |
+          echo "npm executable: $(which npm)"
+          NPM_VERSION=$(npm --version)
+          echo "npm version: $NPM_VERSION (minimum 11.5.1)"
+          printf '%s\n' 11.5.1 "$NPM_VERSION" | sort -C -V
       - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
