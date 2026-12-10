@@ -38,6 +38,30 @@ First, check the [open issues](https://github.com/SalesforceCommerceCloud/commer
 
 See [ECOM_SPEC_CONTRACT.md](./ECOM_SPEC_CONTRACT.md) for both modes, the checks each run makes, and the release steps.
 
+## Publishing to npm
+
+The release workflow (`publish.yml`) authenticates with npm Trusted Publishing (OIDC). No npm token is stored in the repository, so there is nothing to rotate.
+
+A package maintainer registers the workflow once in the npm settings for `commerce-sdk`, as a GitHub Actions trusted publisher, using these case-sensitive values:
+
+| Setting | Value |
+| --- | --- |
+| Organization | `SalesforceCommerceCloud` |
+| Repository | `commerce-sdk` |
+| Workflow filename | `publish.yml` |
+| Environment | Leave unset; the job uses no GitHub environment |
+
+* A newly registered publisher expires unless it completes a successful publish within **2 days**. Register it shortly before a release is due. If it expires, delete it and register it again.
+* Publishing needs npm 11.5.1 or newer and a GitHub-hosted runner. The workflow checks the npm version before it publishes.
+* `repository.url` in `package.json` must match the GitHub repository exactly.
+* npm validates the workflow filename, so renaming `publish.yml` breaks publishing until its trusted publisher entry is recreated.
+
+If a publish fails with an authentication error, check the trusted publisher entry and its expiry first. To recover a release after fixing it, re-run `Publish to NPM` with `workflow_dispatch` and the existing tag.
+
+Keep the `NPM_TOKEN` secret until the workflow has published once through OIDC, then delete it and revoke the npm token.
+
+**Rollback:** to return to token authentication, revert the change that introduced Trusted Publishing and make sure an `NPM_TOKEN` secret with publish access is configured. If the secret was already deleted, create a new npm token with publish access and store it as `NPM_TOKEN` first. The workflow no longer reads that secret.
+
 ## What to expect
 
 After you submit your pull request, we'll look it over and consider it for merging.
