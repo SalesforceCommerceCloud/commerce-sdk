@@ -50,7 +50,9 @@ A package maintainer registers the workflow once in the npm settings for `commer
 | Repository | `commerce-sdk` |
 | Workflow filename | `publish.yml` |
 | Environment | Leave unset; the job uses no GitHub environment |
+| Allowed actions | Check **Allow `npm publish`**; leave `npm dist-tag` unchecked |
 
+* npm creates each publisher with staged publishing only, and the workflow runs `npm publish` directly. Without **Allow `npm publish`**, publishing fails once the token is gone.
 * A newly registered publisher expires unless it completes a successful publish within **2 days**. Register it shortly before a release is due. If it expires, delete it and register it again.
 * Publishing needs npm 11.5.1 or newer and a GitHub-hosted runner. The workflow checks the npm version before it publishes.
 * `repository.url` in `package.json` must match the GitHub repository exactly.
@@ -60,7 +62,7 @@ If a publish fails with an authentication error, check the trusted publisher ent
 
 The workflow does not read `NPM_TOKEN`. Keep the secret only so a rollback can restore publishing. Once the workflow has published once through OIDC, delete it and revoke the npm token.
 
-**Rollback:** to return to token authentication, revert the change that introduced Trusted Publishing and make sure an `NPM_TOKEN` secret with publish access is configured. If the secret was already deleted, create a new npm token with publish access and store it as `NPM_TOKEN` first. The workflow no longer reads that secret.
+**Rollback:** to return to token authentication, revert the change that introduced Trusted Publishing and make sure an `NPM_TOKEN` secret with publish access is configured. If the secret was already deleted, create a new npm token with publish access and store it as `NPM_TOKEN` first. If the package's publishing access was set to disallow tokens, switch it back to allow a granular access token with bypass 2FA in the package's npm settings, or token publishing stays blocked. The workflow no longer reads that secret.
 
 ## What to expect
 
