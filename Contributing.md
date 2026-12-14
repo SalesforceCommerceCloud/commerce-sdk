@@ -60,7 +60,7 @@ A package maintainer registers the workflow once in the npm settings for `commer
 
 If a publish fails with an authentication error, check the trusted publisher entry and its expiry first. To recover a release after fixing it, re-run `Publish to NPM` with `workflow_dispatch` and the existing tag.
 
-The repository holds no `NPM_TOKEN` secret, and the workflow does not read one.
+The repository holds no `NPM_TOKEN` secret, and the workflow doesn't read one.
 
 **Rollback:** to return to token authentication, revert the change that introduced Trusted Publishing, create an npm token with publish access, and store it as the `NPM_TOKEN` repository secret. If the package's publishing access was set to disallow tokens, switch it back to allow a granular access token with bypass 2FA in the package's npm settings, or token publishing stays blocked.
 
